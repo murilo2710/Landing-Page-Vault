@@ -1,0 +1,103 @@
+@import url('https://api.fontshare.com/v2/css?f[]=lufga@100,200,300,400,500,600,700,800,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Variáveis CSS globais
+:root {
+  --green-primary: #2bbf6a;
+  --green-hover: #26a85f;
+  --green-pressed: #1f8c53;
+  --green-dark: #125a30;
+  --green-light: #89e2a9;
+  --green-disable-dark: #0e3d22;
+  --green-disable-light: #dff5e9;
+  --green-surface-dark: #092a17;
+  --green-surface-light: #eefaf3;
+  --dark: #0a0a0a;
+  --muted: #6b6b6b;
+  --gray-2: #ededed;
+  --gray-3: #d4d4d0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lufga', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+// Scroll spy
+.nav-link-active {
+  color: #2bbf6a !important;
+  font-weight: 500;
+}
+
+// Animações de entrada
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@for $i from 0 through 6 {
+  .delay-#{$i} {
+    animation-delay: #{$i * 80}ms;
+  }
+}
+
+// Scroll animate (IntersectionObserver)
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Stagger delays para filhos
+@for $i from 1 through 6 {
+  .scroll-stagger > *:nth-child(#{$i}) {
+    transition-delay: #{($i - 1) * 80}ms;
+  }
+}
+
+// Pulse dot (badge hero)
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}

@@ -1,0 +1,58 @@
+:host {
+  display: block;
+}
+
+section {
+  position: relative;
+}
+
+// Grid decorativo
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+// Glow radial
+.hero-glow {
+  background: radial-gradient(
+    ellipse 600px 400px at center top,
+    rgba(43, 191, 106, 0.15),
+    transparent
+  );
+}
+
+// Badge pill
+.hero-badge {
+  background: rgba(43, 191, 106, 0.12);
+  border: 1px solid rgba(43, 191, 106, 0.25);
+}
+
+// Stats
+.stats-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-value {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.875rem;
+}
+
+// Botão outline hero
+.btn-outline-hero {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+  }
+}

@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.problem-card {
+  padding: 32px 28px;
+  transition: background 0.2s ease;
+  cursor: default;
+
+  &:hover {
+    background: #eefaf3;
+  }
+
+  &:not(:last-child) {
+    border-right: 1px solid #ededed;
+  }
+
+  @media (max-width: 1023px) {
+    &:not(:last-child) {
+      border-right: none;
+      border-bottom: 1px solid #ededed;
+    }
+  }
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #dff5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0a0a0a;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  font-size: 1rem;
+  color: #6b6b6b;
+  line-height: 1.7;
+}

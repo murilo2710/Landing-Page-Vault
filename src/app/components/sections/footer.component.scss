@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+footer {
+  background: #092a17;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.875rem;
+}

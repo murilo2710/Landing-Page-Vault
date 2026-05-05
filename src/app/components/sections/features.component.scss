@@ -1,0 +1,95 @@
+:host {
+  display: block;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  @media (max-width: 639px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Card escuro destaque
+.card-dark {
+  border-radius: 16px;
+  padding: 2rem;
+  background: #092a17;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 256px;
+    height: 256px;
+    background: radial-gradient(
+      ellipse at top right,
+      rgba(43, 191, 106, 0.2),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
+// Cards claros
+.card-light {
+  border-radius: 16px;
+  padding: 2rem;
+  background: #eefaf3;
+  cursor: default;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: #dff5e9;
+    transform: translateY(-4px);
+  }
+}
+
+.icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #dff5e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.icon-box-dark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(43, 191, 106, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.feature-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+
+  &.light {
+    background: #dff5e9;
+    color: #125a30;
+  }
+
+  &.dark {
+    background: rgba(43, 191, 106, 0.18);
+    color: #89e2a9;
+  }
+}
